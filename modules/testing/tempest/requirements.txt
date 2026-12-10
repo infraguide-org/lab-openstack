@@ -5,3 +5,4 @@ neutron-tempest-plugin
 octavia-tempest-plugin
 python-openstackclient
 python-neutronclient
+openstacksdk<4.25

@@ -1,5 +1,5 @@
 ansible
-openstacksdk
+openstacksdk<4.25
 osc-placement
 pytest-testinfra
 python-designateclient

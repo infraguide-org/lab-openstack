@@ -1138,7 +1138,7 @@ EOF
 
 sudo chmod 600 /etc/netplan/80-vlan.yaml
 
-netplan apply
+sudo netplan apply
 ```
 
 ---

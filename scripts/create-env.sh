@@ -61,7 +61,7 @@ fi
 # create environment
 
 # vars
-LAB_INFRA_NODES_GR1="dns|proxy|registry"
+LAB_INFRA_NODES_GR1="router|dns|proxy|registry"
 LAB_INFRA_NODES_GR2="deployment|recorder"
 
 ##############################################################################

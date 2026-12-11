@@ -1,5 +1,6 @@
-ansible
 openstacksdk<4.25
+python-openstackclient<10.0.0
+ansible
 osc-placement
 pytest-testinfra
 python-designateclient
@@ -11,6 +12,5 @@ python-masakariclient
 python-neutronclient
 python-novaclient
 python-octaviaclient
-python-openstackclient
 python-swiftclient
 python-troveclient

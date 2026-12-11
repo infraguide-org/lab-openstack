@@ -3,6 +3,9 @@
   hosts: localhost
   gather_facts: false
   connection: local
+  module_defaults:
+    group/openstack.cloud.openstack:
+      interface: internal
   tasks:
     - name: Clean up internal project resources using user credentials
       vars:

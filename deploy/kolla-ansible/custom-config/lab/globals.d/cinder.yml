@@ -7,3 +7,19 @@ cinder_backend_ceph:         "yes"
 cinder_backup_driver:        "ceph"
 cinder_cluster_name:         "ceph"
 cinder_cluster_skip_precheck: "no"
+
+# TODO: activate
+# cinder_ceph_backends:
+#   - name: rbd-default
+#     cluster: ceph
+#     user: cinder
+#     pool: volumes
+#     enabled: true
+#
+# cinder_backup_ceph_backend:
+#   name:    "rbd-backup"
+#   cluster: "ceph"
+#   user:    "cinder-backup"
+#   pool:    "backups"
+#   type:     rbd
+#   enabled: "{{ enable_cinder_backup | bool }}"

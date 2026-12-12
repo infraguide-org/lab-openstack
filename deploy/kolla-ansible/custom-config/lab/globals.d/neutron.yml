@@ -1,6 +1,8 @@
 ---
-enable_neutron_dvr: "yes"
+enable_neutron_dvr:      "yes"
 enable_neutron_agent_ha: "yes"
+openvswitch_hostname:    "{{ ansible_facts.hostname }}"
+
 # enable_neutron_genericswitch: "yes"
 # enable_neutron_bgp_dragent: "yes"
 

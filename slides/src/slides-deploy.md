@@ -211,6 +211,7 @@ $flowUp(deploy, recorder)
 # Prepare Python virtual environment                                        📋
 cd ~/openstack/
 
+VENV_PATH=~/venv/kolla-ansible-20
 python3 -m venv $VENV_PATH
 
 ln -s  $VENV_PATH ~/venv/openstack
@@ -221,6 +222,7 @@ pip install -U pip
 pip install -r requirements.txt
 
 # Install dependencies for kolla-ansible
+# git ls-remote --heads --tags https://opendev.org/openstack/ansible-collection-kolla
 kolla-ansible install-deps
 
 # Install additional dependencies
@@ -302,6 +304,13 @@ kolla-ansible deploy               -i inventory/lab
 # Post deployment steps
 kolla-ansible post-deploy          -i inventory/lab
 kolla-ansible check                -i inventory/lab
+
+# link the path with access files
+mkdir  - ~/.config
+ln -s ~/openstack/custom-config/lab/  ~/.config/openstack
+
+# choose the cloud entry to work with
+echo "export OS_CLOUD=kolla-admin-internal" >> ~/.profile; source ~/.profile
 ```
 
 ---
@@ -329,7 +338,7 @@ ENABLE_EXT_NET=1                                    \
 EXT_NET_CIDR=10.30.0.0/24                           \
 EXT_NET_GATEWAY=10.30.0.1                           \
 EXT_NET_RANGE="start=10.30.0.240,end=10.30.0.245"   \
-DEMO_NET_DNS=10.30.0.1                              \
+DEMO_NET_DNS=10.34.10.10                            \
 ~/venv/openstack/share/kolla-ansible/init-runonce
 ```
 

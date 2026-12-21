@@ -15,7 +15,7 @@ The hypervisor, the networks and the virtual machines of the environment are cre
 ## Repository layout
 | Path | Content |
 |---|---|
-| `conf/` | `env.yaml` - network and host layout of the environment, `net-diagram.yaml` - what the network diagrams show, `tmuxp.yaml` - tmux session with a window per host group |
+| `conf/` | `meta.yaml` - the labs this one builds on, `env/` - network and host layout of the environment, `render/` - what the network diagrams show, `tmuxp/` - tmux session with a window per host group, `user-data.yaml` + `user-data/` - cloud-init of the bare-metal host; merged with the ones of the dependencies, see [conf/](https://github.com/infraguide-org/setup-sandbox/tree/main/conf) of setup-sandbox |
 | `deploy/kolla-ansible/` | kolla-ansible inventory (`inventory/lab`) and configuration (`custom-config/lab`) |
 | `deploy/cephadm/` | cephadm configuration of the Ceph cluster |
 | `modules/` | additional modules: `automation` (Ansible, Terraform, testinfra) and `testing` (Tempest) |
@@ -24,7 +24,7 @@ The hypervisor, the networks and the virtual machines of the environment are cre
 | `status/` | `build.yml` - result of the automatic lab build, shown on the lab page |
 
 ## Environment
-Overview, rendered from `conf/env.yaml` and `conf/net-diagram.yaml` by the slides workflow:
+Overview, rendered from `conf/env/` and `conf/render/`, merged with the ones of the dependencies, by the slides workflow:
 
 ![Environment](https://infraguide-org.github.io/lab-openstack/assets/openstack/env.svg)
 
@@ -33,10 +33,11 @@ OpenStack:
 ![OpenStack](slides/src/assets/full-environment.drawio.svg)
 
 The scripts that draw the diagrams are in [setup-sandbox](https://github.com/infraguide-org/setup-sandbox) (`scripts/draw`).
-To render the diagrams locally (needs python3 with PyYAML):
+To render the diagrams locally (needs python3 with PyYAML), with the configs merged first:
 
 ```bash
-/infraguide/setup-sandbox/scripts/draw/net-diagrams.sh conf/env.yaml conf/net-diagram.yaml slides/src/assets/openstack
+/infraguide/setup-sandbox/scripts/merge-lab-conf . /tmp/lab
+/infraguide/setup-sandbox/scripts/draw/net-diagrams.sh /tmp/lab/env.yaml /tmp/lab/render.yaml slides/src/assets/openstack
 ```
 
 ## Slides
@@ -62,8 +63,8 @@ The page at [infraguide-org.github.io/lab-openstack](https://infraguide-org.gith
 | Section | Source | Content |
 |---|---|---|
 | Slides | `slides/src/*.md` | The decks, ordered by the `order` field in their front matter |
-| Environment | `conf/env.yaml`, `conf/net-diagram.yaml` | Network diagram `assets/openstack/env.svg`, listed as `diagram` in `index.json`, and one diagram per network in focus mode (`env-<id>.svg`), listed as `focus_diagrams` |
-| Hosts | `conf/env.yaml` (`server_conf`) | Infrastructure and lab hosts with vCPU, RAM, disks and air-gap setting, listed as `hosts` in `index.json` |
+| Environment | `conf/env/`, `conf/render/` (merged) | Network diagram `assets/openstack/env.svg`, listed as `diagram` in `index.json`, and one diagram per network in focus mode (`env-<id>.svg`), listed as `focus_diagrams` |
+| Hosts | `conf/env/` (`server_conf`, merged) | Infrastructure and lab hosts with vCPU, RAM, disks and air-gap setting, listed as `hosts` in `index.json` |
 | Build | `status/build.yml` | Result of the automatic lab build |
 
 Hosts directly in the base domain (`<host>.lab.nfgd.net`) are infrastructure, hosts in a sub-domain
@@ -99,7 +100,7 @@ The output goes to `slides/dist`. PDF and PPTX take noticeably longer than HTML,
 are built only when asked for. The script calls `marp` from `$PATH` and falls back to
 `npx @marp-team/marp-cli@4`; set `MARP` to pick another command.
 
-Every push to `main` that changes `slides/src`, `slides/scripts`, `conf/env.yaml`, `status/`
+Every push to `main` that changes `slides/src`, `slides/scripts`, `conf/`, `status/`
 or the workflow itself builds the slides and the index page and publishes them with
 `.github/workflows/slides.yml`, which can also be started manually.
 The order of the decks is set by the `order` field in the front matter of each deck.

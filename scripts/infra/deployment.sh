@@ -30,7 +30,7 @@ SYS_USER_NAME=deploy
 sudo -i -u $SYS_USER_NAME bash << "AS_SYS_USER"
 cat >> ~/.profile <<EOF
 
-alias lab-stack='tmuxp load -y ~/lab-openstack/conf/tmuxp.yaml'
+alias lab-stack='tmuxp load -y ~/tmuxp.yaml'
 EOF
 
 mkdir -p lab-openstack && \

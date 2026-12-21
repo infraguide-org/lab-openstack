@@ -1,0 +1,178 @@
+# Source: https://github.com/infraguide-org/lab-openstack
+# Copyright (c) 2026 infraguide.org, MIT License
+---
+# merged with the env files of the dependencies (conf/meta.yaml) by get-config,
+# a value here replaces the one of a dependency
+##############################################################################
+dns_conf:
+  entries:
+    infra:
+      recorder.lab.nfgd.net:                     10.14.0.25
+    openstack:
+      dashboard.openstack.services.lab.nfgd.net: 10.34.10.35
+      int.os.lab.nfgd.net:                       10.20.8.35
+      keystone.os.svc.lab.nfgd.net:              10.34.10.35
+      glance.os.svc.lab.nfgd.net:                10.34.10.35
+      heat.os.svc.lab.nfgd.net:                  10.34.10.35
+      cinder.os.svc.lab.nfgd.net:                10.34.10.35
+      nova.os.svc.lab.nfgd.net:                  10.34.10.35
+      heat-cfn.os.svc.lab.nfgd.net:              10.34.10.35
+      neutron.os.svc.lab.nfgd.net:               10.34.10.35
+      octavia.os.svc.lab.nfgd.net:               10.34.10.35
+      skyline-a.os.svc.lab.nfgd.net:             10.34.10.35
+      placement.os.svc.lab.nfgd.net:             10.34.10.35
+      novncproxy.os.svc.lab.nfgd.net:            10.20.8.35
+##############################################################################
+server_conf:
+  deployment:
+    ram:         8192
+    cpu:         2
+    env:         [external_network_conf]
+    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/lab-openstack/scripts/infra/deployment.sh | bash"
+    testinfra:   [default, deployment]
+  recorder:
+    domain:      "lab.nfgd.net"
+    ram:         4096
+    cpu:         1
+    id:          25
+    networks:    [management, services]
+    netaddr:     auto
+    disks:       ["4:ext4:/var/lib/docker"]
+    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/lab-openstack/scripts/infra/recorder.sh | bash"
+    airgapped:   true
+    testinfra:   [default, recorder]
+  ############################################################################
+  #  openstack controller
+  ############################################################################
+  controller01:
+    domain:      "os.lab.nfgd.net"
+    ram:         32768
+    cpu:         8
+    id:          32
+    networks:    [management, storage0, controlplane, lbmanagement, services]
+    netaddr:     auto
+    disks:       ["32:ext4:/var/lib/docker"]
+    airgapped:   true
+  controller02:
+    domain:      "os.lab.nfgd.net"
+    ram:         32768
+    cpu:         8
+    id:          33
+    networks:    [management, storage0, controlplane, lbmanagement, services]
+    netaddr:     auto
+    disks:       ["32:ext4:/var/lib/docker"]
+    airgapped:   true
+  controller03:
+    domain:      "os.lab.nfgd.net"
+    ram:         32768
+    cpu:         8
+    id:          34
+    networks:    [management, storage0, controlplane, lbmanagement, services]
+    netaddr:     auto
+    disks:       ["32:ext4:/var/lib/docker"]
+    airgapped:   true
+  # id: 35 - > HA
+  ############################################################################
+  #  openstack network
+  ############################################################################
+  network01:
+    domain:      "os.lab.nfgd.net"
+    ram:         6144
+    cpu:         2
+    id:          40
+    networks:    [management, controlplane, dataplane, external, lbmanagement, public]
+    netaddr:
+      external:
+      public:
+    disks:       ["8:ext4:/var/lib/docker"]
+    airgapped:   true
+  network02:
+    domain:      "os.lab.nfgd.net"
+    ram:         6144
+    cpu:         2
+    id:          41
+    networks:    [management, controlplane, dataplane, external, lbmanagement, public]
+    netaddr:
+      external:
+      public:
+    disks:       ["8:ext4:/var/lib/docker"]
+    airgapped:   true
+  network03:
+    domain:      "os.lab.nfgd.net"
+    ram:         6144
+    cpu:         2
+    id:          42
+    networks:    [management, controlplane, dataplane, external, lbmanagement, public]
+    netaddr:
+      external:
+      public:
+    disks:       ["8:ext4:/var/lib/docker"]
+    airgapped:   true
+  ############################################################################
+  #  openstack - others
+  ############################################################################
+  monitor01:
+    domain:      "os.lab.nfgd.net"
+    ram:         4096
+    cpu:         1
+    id:          48
+    networks:    [management, controlplane]
+    netaddr:     auto
+    disks:       ["32:ext4:/var/lib/docker"]
+    airgapped:   true
+  testing:
+    domain:      "os.lab.nfgd.net"
+    ram:         4096
+    cpu:         1
+    id:          52
+    networks:    [management, controlplane, external]
+    netaddr:     auto
+    disks:       []
+    airgapped:   true
+  ############################################################################
+  #  openstack compute
+  ############################################################################
+  compute01:
+    domain:      "os.lab.nfgd.net"
+    ram:         4096
+    cpu:         2
+    id:          64
+    networks:    [management, controlplane, dataplane, external, lbmanagement, public, storage0]
+    netaddr:
+      external:
+      public:
+    disks:       ["16:ext4:/var/lib/docker"]
+    airgapped:   true
+  compute02:
+    domain:      "os.lab.nfgd.net"
+    ram:         4096
+    cpu:         2
+    id:          65
+    networks:    [management, controlplane, dataplane, external, lbmanagement, public, storage0]
+    netaddr:
+      external:
+      public:
+    disks:       ["16:ext4:/var/lib/docker"]
+    airgapped:   true
+  compute11:
+    domain:      "os.lab.nfgd.net"
+    ram:         4096
+    cpu:         2
+    id:          72
+    networks:    [management, controlplane, dataplane, external, lbmanagement, public, storage0]
+    netaddr:
+      external:
+      public:
+    disks:       ["16:ext4:/var/lib/docker"]
+    airgapped:   true
+  compute12:
+    domain:      "os.lab.nfgd.net"
+    ram:         4096
+    cpu:         2
+    id:          73
+    networks:    [management, controlplane, dataplane, external, lbmanagement, public, storage0]
+    netaddr:
+      external:
+      public:
+    disks:       ["16:ext4:/var/lib/docker"]
+    airgapped:   true

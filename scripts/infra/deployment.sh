@@ -28,11 +28,6 @@ apt-get install -y \
 SYS_USER_NAME=deploy
 
 sudo -i -u $SYS_USER_NAME bash << "AS_SYS_USER"
-cat >> ~/.profile <<EOF
-
-alias lab-stack='tmuxp load -y ~/tmuxp.yaml'
-EOF
-
 mkdir -p lab-openstack && \
 curl -sSL https://github.com/infraguide-org/lab-openstack/archive/HEAD.tar.gz | \
 tar -xz -C lab-openstack --strip-components=1

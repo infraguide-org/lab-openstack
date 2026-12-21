@@ -18,5 +18,5 @@ wait_for_ssh deployment
 scp ~/.ssh/id_* deployment:/home/deploy/.ssh/
 
 # the tmux session of the lab, merged with the windows of its dependencies,
-# for the alias lab-stack (scripts/infra/deployment.sh)
+# for the alias lab-stack (scripts/infra/deployment.sh of setup-sandbox)
 ./scripts/get-config conf/tmuxp | ssh deployment "cat > tmuxp.yaml"

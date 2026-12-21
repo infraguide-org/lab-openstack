@@ -24,7 +24,7 @@ The hypervisor, the networks and the virtual machines of the environment are cre
 | `status/` | `build.yml` - result of the automatic lab build, shown on the lab page |
 
 ## Environment
-Overview, rendered from `conf/env/` and `conf/render/`, merged with the ones of the dependencies, by the slides workflow:
+Overview, rendered from `conf/env/` (merged with the ones of the dependencies) and `conf/render/net-diagram.yaml` by the slides workflow:
 
 ![Environment](https://infraguide-org.github.io/lab-openstack/assets/openstack/env.svg)
 
@@ -37,7 +37,7 @@ To render the diagrams locally (needs python3 with PyYAML), with the configs mer
 
 ```bash
 /infraguide/setup-sandbox/scripts/merge-lab-conf . /tmp/lab
-/infraguide/setup-sandbox/scripts/draw/net-diagrams.sh /tmp/lab/env.yaml /tmp/lab/render.yaml slides/src/assets/openstack
+/infraguide/setup-sandbox/scripts/draw/net-diagrams.sh /tmp/lab/env.yaml /tmp/lab/conf/render/net-diagram.yaml slides/src/assets/openstack
 ```
 
 ## Slides
@@ -63,7 +63,7 @@ The page at [infraguide-org.github.io/lab-openstack](https://infraguide-org.gith
 | Section | Source | Content |
 |---|---|---|
 | Slides | `slides/src/*.md` | The decks, ordered by the `order` field in their front matter |
-| Environment | `conf/env/`, `conf/render/` (merged) | Network diagram `assets/openstack/env.svg`, listed as `diagram` in `index.json`, and one diagram per network in focus mode (`env-<id>.svg`), listed as `focus_diagrams` |
+| Environment | `conf/env/` (merged), `conf/render/net-diagram.yaml` | Network diagram `assets/openstack/env.svg`, listed as `diagram` in `index.json`, and one diagram per network in focus mode (`env-<id>.svg`), listed as `focus_diagrams` |
 | Hosts | `conf/env/` (`server_conf`, merged) | Infrastructure and lab hosts with vCPU, RAM, disks and air-gap setting, listed as `hosts` in `index.json` |
 | Build | `status/build.yml` | Result of the automatic lab build |
 

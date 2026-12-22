@@ -1,0 +1,6 @@
+host              CPU score      MEM score      DISK score     verdict         CPU model                RAM modules              Disks
+51.159.100.246       110   +13%     610    +3%     301   +78%  cpu,disk        2x E5-2670 v2 @ 2.50GHz  16x16 GB DDR3 1600 MT/s  2x WDC PC SA530 SDASB8Y1T00 953.9G
+51.159.100.248       117   +21%     572    -3%      48   -72%  cpu,disk        2x E5-2670 v2 @ 2.50GHz  16x16 GB DDR3 1600 MT/s  2x Samsung SSD 850 EVO 1TB 931.5G
+51.159.102.241        50   -48%     451   -24%     252   +49%  cpu,mem,disk    2x E5-2660 v3 @ 2.60GHz  16x16 GB DDR4 2133 MT/s  2x WDC PC SA530 SDASB8Y1T00 953.9G
+51.159.103.2          84   -13%     647    +9%      85   -49%  cpu,disk        2x E5-2670 v2 @ 2.50GHz  16x16 GB DDR3 1600 MT/s  2x SAMSUNG MZ7LN1T0HMJP-00000 953.9G
+median                97            591            169                         (tolerance ±10%) 

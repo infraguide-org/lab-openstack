@@ -176,3 +176,22 @@ server_conf:
       public:
     disks:       ["16:ext4:/var/lib/docker"]
     airgapped:   true
+  ############################################################################
+  #  ceph: nodes of lab-ceph not needed here
+  ############################################################################
+  cephosd05:
+    enabled:     false
+  cephosd06:
+    enabled:     false
+  cephosd11:
+    enabled:     false
+  cephosd12:
+    enabled:     false
+  cephosd13:
+    enabled:     false
+  cephosd14:
+    enabled:     false
+  cephosd15:
+    enabled:     false
+  cephosd16:
+    enabled:     false

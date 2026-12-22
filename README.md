@@ -15,7 +15,7 @@ The hypervisor, the networks and the virtual machines of the environment are cre
 ## Repository layout
 | Path | Content |
 |---|---|
-| `conf/` | `meta.yaml` - the labs this one builds on, `env/` - network and host layout of the environment, `render/` - what the network diagrams show, `tmuxp/` - tmux session with a window per host group, `user-data.yaml` + `user-data/` - cloud-init of the bare-metal host; merged with the ones of the dependencies, see [conf/](https://github.com/infraguide-org/setup-sandbox/tree/main/conf) of setup-sandbox |
+| `conf/` | `meta.yaml` - the labs this one builds on, `env/` - network and host layout of the environment, `render/` - what the network diagrams show, `tmuxp/` - tmux session with a window per host group; merged with the ones of the dependencies, see [conf/](https://github.com/infraguide-org/setup-sandbox/tree/main/conf) of setup-sandbox. The cloud-init of the bare-metal host is `conf/user-data.yaml` of setup-sandbox, the same for every lab |
 | `deploy/kolla-ansible/` | kolla-ansible inventory (`inventory/lab`) and configuration (`custom-config/lab`) |
 | `deploy/cephadm/` | cephadm configuration of the Ceph cluster |
 | `modules/` | additional modules: `automation` (Ansible, Terraform, testinfra) and `testing` (Tempest) |

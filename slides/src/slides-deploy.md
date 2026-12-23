@@ -4,7 +4,7 @@
 title:       "OpenStack Workshop Slides"
 order: 2
 description: "Free OpenStack workshop slides: Deploy and operate a multi-node OpenStack cloud."
-keywords:    "openstack,private cloud,workshop,workshops,operations,troubleshoouting deployment,operations,networking,monitoring,troubleshooting,automation,testing"
+keywords:    "openstack,private cloud,workshop,workshops,operations,troubleshooting,deployment,networking,monitoring,automation,testing"
 author:      infraguide.org
 backgroundImage: url(assets/background.jpg)
 transition: cover
